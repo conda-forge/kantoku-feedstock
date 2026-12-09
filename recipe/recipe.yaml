@@ -35,12 +35,6 @@ requirements:
     - psutil
     - pyzmq >=17.0
     - tornado >=5.0.2
-    - if: unix
-      then: __unix
-    - if: win
-      then: __win
-    - if: unix
-      then: ncurses
 
 tests:
   - python:
@@ -55,16 +49,11 @@ tests:
         - pip
         - python ${{ python_min }}.*
     script:
-      - if: unix
-        then: circusd --help
-      - if: unix
-        then: circusd-stats --help
-      - if: unix
-        then: circusctl --help
-      - if: unix
-        then: circus-top --help
-      - if: unix
-        then: circus-plugin --help
+      - circusd --help
+      - circusd-stats --help
+      - circusctl --help
+      - circus-top --help
+      - circus-plugin --help
 
 about:
   summary: Circus is a program that will let you run and watch multiple processes and sockets.
